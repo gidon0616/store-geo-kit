@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<!-- Google tag (gtag.js) — GA4: AI 간판 점검 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FT513D2TR9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FT513D2TR9');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AI 간판 점검 — 매장 AI 검색(GEO) 자가진단</title>
+<meta name="description" content="동네 매장 사장님을 위한 AI 검색(GEO) 자가진단 — 12개 항목 점수와 AI가 인용하기 좋은 소개글·FAQ·JSON-LD·테스트 질문을 브라우저에서 바로 만듭니다." />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://gidon0616.github.io/store-geo-kit/" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://gidon0616.github.io/store-geo-kit/sitemap.xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="AI 간판 점검" />
+<meta property="og:title" content="AI 간판 점검 — 우리 가게, AI가 읽고 추천할 수 있을까?" />
+<meta property="og:description" content="챗GPT·네이버 AI가 우리 가게를 읽고 추천할 수 있는지 12개 항목으로 점검하고, AI가 인용하기 좋은 소개글·구조화 데이터(JSON-LD)·테스트 질문까지 무료로 만들어 줍니다. 입력한 내용은 브라우저 밖으로 나가지 않습니다." />
+<meta property="og:url" content="https://gidon0616.github.io/store-geo-kit/" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="AI 간판 점검 — 매장 AI 검색(GEO) 자가진단" />
+<meta name="twitter:description" content="12개 항목으로 우리 가게의 AI 검색 준비도를 점검하고, 소개글·JSON-LD·테스트 질문을 바로 만드세요." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication",
+ "name":"AI 간판 점검",
+ "url":"https://gidon0616.github.io/store-geo-kit/",
+ "applicationCategory":"BusinessApplication",
+ "operatingSystem":"Any (웹 브라우저)",
+ "browserRequirements":"JavaScript",
+ "inLanguage":"ko",
+ "description":"동네 매장 사장님이 챗GPT·네이버 AI 같은 AI 검색에 가게가 인용되기 좋은 상태인지 12개 항목으로 자가진단하고, 소개글·FAQ·JSON-LD 구조화 데이터·테스트 질문을 만드는 무료 웹 도구입니다.",
+ "isAccessibleForFree":true,
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+ "featureList":["GEO 12개 항목 자가진단","가게 소개글 생성","JSON-LD 구조화 데이터 생성","AI 테스트 질문 5개 생성","인쇄·PDF 저장"]}
+</script>
+<meta name="theme-color" content="#F2EDE2" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#14120E" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231B211C'/%3E%3Ccircle cx='50' cy='46' r='19' fill='%23FFB44D'/%3E%3Crect x='42' y='66' width='16' height='12' rx='3' fill='%23927B52'/%3E%3C/svg%3E" />
+<style>
+/* ───────── 토큰 ───────── */
+:root{
+  --paper:#F2EDE2;
+  --paper-2:#FBF7EC;
+  --ink:#221E17;
+  --ink-2:#5B5446;
+  --ink-3:#8C8474;
+  --line:#DCD2BE;
+  --line-2:#E9E1D0;
+  --board:#1B211C;
+  --board-2:#232B24;
+  --bulb:#FFB44D;
+  --amber:#B26A15;
+  --amber-soft:rgba(178,106,21,.10);
+  --ok:#2F6B4F;
+  --warn:#9A5410;
+  --warn-soft:rgba(154,84,16,.09);
+  --sans:'Pretendard', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --disp:'Black Han Sans', 'Pretendard', system-ui, sans-serif;
+  --cond:'Barlow Condensed', 'Pretendard', system-ui, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14120E;
+    --paper-2:#1D1A14;
+    --ink:#F1EADA;
+    --ink-2:#B4AB98;
+    --ink-3:#7E7666;
+    --line:#352E22;
+    --line-2:#2A241A;
+    --board:#0E120F;
+    --board-2:#181D18;
+    --bulb:#FFC06A;
+    --amber:#E7A75D;
+    --amber-soft:rgba(231,167,93,.12);
+    --ok:#7FC09A;
+    --warn:#E0A45C;
+    --warn-soft:rgba(224,164,92,.12);
+  }
+}
+
+/* ───────── 기본 ───────── */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; overflow-x:clip; }
+html,body{ margin:0; padding:0; }
+body{
+  min-height:100vh;
+  background:var(--paper);
+  background-image:
+    radial-gradient(120% 70% at 50% -12%, rgba(255,255,255,.55), transparent 62%),
+    repeating-linear-gradient(135deg, rgba(120,100,60,.022) 0 1px, transparent 1px 5px);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(26px + env(safe-area-inset-bottom));
+}
+@media (prefers-color-scheme: dark){
+  body{ background-image:radial-gradient(120% 70% at 50% -12%, rgba(255,180,77,.06), transparent 62%); }
+  .sign{
+    border-color:rgba(255,180,77,.34);
+    background:
+      radial-gradient(135% 120% at 14% -30%, rgba(255,180,77,.24), transparent 64%),
+      linear-gradient(172deg, #1D241D, #0A0D0A 74%);
+  }
+}
+button{ font-family:inherit; }
+h1,h2,h3,p,ol,ul{ margin:0; padding:0; }
+ol,ul{ list-style:none; }
+:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; border-radius:4px; }
+.wrap{ max-width:760px; margin:0 auto; padding:0 16px; }
+.mono{ font-family:var(--mono); font-variant-numeric:tabular-nums; }
+
+/* ───────── 머리 ───────── */
+.top{ padding-top:18px; }
+.kicker{ font-family:var(--mono); font-size:10px; letter-spacing:.2em; color:var(--amber); }
+.top h1{
+  font-family:var(--disp); font-weight:400; margin:5px 0 0;
+  font-size:clamp(26px,7.8vw,36px); line-height:1.14; letter-spacing:-.01em;
+}
+.top .sub{ margin-top:7px; font-size:12.5px; line-height:1.6; color:var(--ink-2); max-width:54ch; }
+
+/* ───────── 간판 ───────── */
+.sign{
+  position:relative; margin-top:15px; padding:16px 16px 13px; border-radius:16px;
+  color:#F5EEE1; overflow:hidden;
+  background:
+    radial-gradient(135% 120% at 14% -30%, rgba(255,180,77,.22), transparent 62%),
+    linear-gradient(172deg, var(--board-2), var(--board) 72%);
+  border:1px solid rgba(255,180,77,.24);
+  box-shadow:0 22px 46px -30px rgba(20,16,8,.8), inset 0 1px 0 rgba(255,255,255,.07);
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; align-items:center;
+}
+.sign::after{ content:''; position:absolute; inset:6px; border-radius:11px; border:1px solid rgba(245,238,225,.07); pointer-events:none; }
+.sign-name{
+  font-family:var(--disp); font-size:clamp(21px,5.9vw,29px); line-height:1.22; letter-spacing:-.01em;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.sign-meta{
+  display:flex; gap:6px; align-items:center; flex-wrap:wrap;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:rgba(245,238,225,.56);
+}
+.sign-meta .sep{ opacity:.5; }
+.sign-score{ grid-row:1 / 3; grid-column:2; text-align:right; display:flex; align-items:baseline; gap:2px; }
+.sign-score .n{
+  font-family:var(--cond); font-weight:700; font-size:clamp(36px,10.4vw,48px); line-height:.86;
+  color:var(--bulb); text-shadow:0 0 18px rgba(255,180,77,.45);
+}
+.sign-score .u{ font-family:var(--mono); font-size:10px; color:rgba(245,238,225,.5); }
+.bulbs{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(20,1fr); gap:4px; margin-top:13px; }
+.bulb{ aspect-ratio:1; border-radius:50%; background:rgba(245,238,225,.10); box-shadow:inset 0 1px 2px rgba(0,0,0,.45); }
+.bulb.lit{
+  background:radial-gradient(circle at 34% 28%, #FFF6DC 0%, #FFC163 55%, #D9861F 100%);
+  box-shadow:0 0 7px rgba(255,180,77,.7), 0 0 16px rgba(255,180,77,.28);
+  animation:pop .5s ease-out;
+}
+@keyframes pop{ 0%{ transform:scale(.45); filter:brightness(1.9); } 60%{ transform:scale(1.12); } 100%{ transform:scale(1); } }
+
+/* ───────── 탭 ───────── */
+.tabs{
+  position:sticky; top:0; z-index:40; margin-top:14px;
+  background:var(--paper); border-bottom:1px solid var(--line);
+  box-shadow:0 8px 14px -14px rgba(0,0,0,.55);
+}
+.tabs-in{ display:flex; max-width:760px; margin:0 auto; padding:0 8px; }
+.tab{
+  flex:1; min-width:0; background:none; border:0; padding:13px 6px 11px;
+  font-size:12.5px; color:var(--ink-3); cursor:pointer; position:relative;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.tab[aria-selected="true"]{ color:var(--ink); font-weight:700; }
+.tab[aria-selected="true"]::after{
+  content:''; position:absolute; left:8px; right:8px; bottom:-1px; height:2px;
+  background:var(--amber); border-radius:2px; box-shadow:0 0 10px var(--amber);
+}
+.panel{ padding:14px 0 6px; }
+
+/* ───────── 카드 ───────── */
+.card{
+  background:var(--paper-2); border:1px solid var(--line); border-radius:16px;
+  padding:16px 15px; margin-bottom:12px;
+}
+.slabel{
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; color:var(--ink-3); margin-bottom:11px;
+}
+.slabel .sub{ font-family:var(--sans); letter-spacing:0; font-size:11px; color:var(--ink-3); }
+.slabel .r{ margin-left:auto; display:flex; gap:6px; }
+.mini{
+  border:1px solid var(--line); background:transparent; color:var(--ink-2);
+  border-radius:8px; padding:5px 9px; font-size:11px; cursor:pointer; font-family:var(--sans);
+}
+.mini[data-armed="1"]{ border-color:#C0483C; color:#C0483C; }
+
+/* 업종 */
+.cats{ display:grid; grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:8px; }
+.cat{
+  border:1px solid var(--line); background:transparent; color:var(--ink-2);
+  border-radius:12px; padding:12px 10px; font-size:12.5px; text-align:left; cursor:pointer;
+  transition:border-color .15s, background .15s, color .15s;
+}
+.cat[aria-pressed="true"]{ border-color:var(--amber); background:var(--amber-soft); color:var(--ink); font-weight:700; }
+
+/* 입력 */
+.field{ display:block; margin-bottom:11px; }
+.field:last-child{ margin-bottom:0; }
+.field > span{ display:block; font-size:11.5px; color:var(--ink-2); margin-bottom:1px; }
+.inp{
+  display:block; width:100%; border:0; border-bottom:1px solid var(--line);
+  background:transparent; color:var(--ink); font-family:inherit; font-size:16px;
+  padding:6px 0; border-radius:0; appearance:none; -webkit-appearance:none;
+}
+.inp:focus{ outline:0; border-bottom-color:var(--amber); box-shadow:0 1px 0 0 var(--amber); }
+.inp::placeholder{ color:var(--ink-3); font-size:14px; }
+input[type="time"].inp{ font-family:var(--mono); font-size:15px; }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* 메뉴 줄 */
+.mrow{ display:flex; gap:10px; align-items:flex-end; padding:4px 0; border-bottom:1px dashed var(--line-2); }
+.mrow:last-of-type{ border-bottom:0; }
+.mrow .mn{ flex:1; min-width:0; }
+.mrow .mp{ width:128px; flex:none; }
+.mrow .mp .inp{ text-align:right; font-family:var(--mono); font-size:15px; }
+
+/* 요일 */
+.days{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+.day{
+  width:38px; height:38px; border-radius:10px; border:1px solid var(--line);
+  background:transparent; color:var(--ink-2); font-size:13px; cursor:pointer;
+}
+.day[aria-pressed="true"]{ background:var(--ink); color:var(--paper-2); border-color:var(--ink); font-weight:700; }
+.time-row{ display:flex; gap:10px; }
+.time-row .field{ flex:1; }
+
+/* 태그 */
+.tags{ display:flex; flex-wrap:wrap; gap:7px; }
+.tag{
+  border:1px solid var(--line); background:transparent; color:var(--ink-2);
+  border-radius:999px; padding:7px 12px; font-size:12.5px; cursor:pointer;
+}
+.tag[aria-pressed="true"]{ border-color:var(--amber); background:var(--amber-soft); color:var(--amber); font-weight:700; }
+.hint{ font-size:11.5px; color:var(--ink-3); line-height:1.6; margin-top:9px; }
+.hint b{ color:var(--ink-2); }
+
+/* 다음 버튼 */
+.next{ display:flex; justify-content:flex-end; margin-top:4px; }
+
+/* ───────── 점수 카드 ───────── */
+.score-top{ display:flex; align-items:center; gap:14px; }
+.grade{
+  flex:none; width:58px; height:58px; border-radius:14px; display:grid; place-items:center;
+  font-family:var(--cond); font-weight:700; font-size:30px; line-height:1;
+  background:var(--board); color:var(--bulb);
+  box-shadow:0 0 0 1px rgba(255,180,77,.3), 0 0 24px -8px rgba(255,180,77,.55);
+}
+.grade-txt{ min-width:0; }
+.grade-txt b{ display:block; font-size:16px; letter-spacing:-.01em; }
+.grade-txt p{ font-size:12px; color:var(--ink-2); line-height:1.55; margin-top:3px; }
+.score-meta{
+  display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+  font-family:var(--mono); font-size:10.5px; color:var(--ink-3);
+  border-top:1px dashed var(--line-2); margin-top:13px; padding-top:10px;
+}
+.sec-h{ display:flex; align-items:center; gap:7px; font-size:13px; font-weight:700; margin:15px 0 9px; }
+.sec-h::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--bulb); box-shadow:0 0 8px rgba(255,180,77,.8); }
+.top3{ display:grid; gap:8px; }
+.top3 li{
+  display:flex; gap:10px; align-items:flex-start; padding:10px 11px; border-radius:12px;
+  background:var(--amber-soft); border:1px solid rgba(178,106,21,.18);
+}
+.top3 .rk{ flex:none; font-family:var(--cond); font-weight:700; font-size:19px; line-height:1.05; color:var(--amber); }
+.top3 b{ display:block; font-size:12.5px; line-height:1.5; }
+.top3 .mt{ display:block; font-family:var(--mono); font-size:10px; color:var(--ink-3); margin-top:3px; }
+.top3 li.done{ background:transparent; border-style:dashed; border-color:var(--line); }
+.top3 li.done p{ font-size:12.5px; color:var(--ink-2); line-height:1.55; }
+
+/* ───────── 체크리스트 ───────── */
+.cgroup{ margin-bottom:13px; }
+.cgroup-h{
+  display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+  padding:0 2px 7px; border-bottom:1px solid var(--line);
+}
+.cgroup-h b{ font-size:12.5px; }
+.cgroup-h span{ font-family:var(--mono); font-size:10.5px; color:var(--ink-3); }
+.chk{ position:relative; border-bottom:1px dashed var(--line-2); }
+.chk:last-child{ border-bottom:0; }
+.chk-main{
+  width:100%; display:flex; gap:10px; align-items:flex-start;
+  background:none; border:0; padding:12px 34px 12px 0;
+  font:inherit; color:inherit; text-align:left; cursor:pointer;
+}
+.dot{
+  flex:none; width:14px; height:14px; border-radius:50%; margin-top:4px;
+  background:rgba(120,100,60,.16); box-shadow:inset 0 1px 2px rgba(0,0,0,.22);
+}
+.dot.lit{
+  background:radial-gradient(circle at 34% 28%, #FFF6DC, #FFC163 55%, #D9861F);
+  box-shadow:0 0 8px rgba(255,180,77,.65); animation:pop .5s ease-out;
+}
+.chk-t{ flex:1; min-width:0; font-size:12.8px; line-height:1.55; }
+.chk[data-on="1"] .chk-t{ color:var(--ink-3); }
+.pts{ flex:none; font-family:var(--mono); font-size:10.5px; color:var(--ink-3); padding-top:3px; }
+.chk-help{
+  position:absolute; right:0; top:9px; width:26px; height:26px; border-radius:50%;
+  border:1px solid var(--line); background:transparent; color:var(--ink-3); font-size:12px; cursor:pointer;
+}
+.chk-help[aria-expanded="true"]{ border-color:var(--amber); color:var(--amber); }
+.chk-detail{
+  margin:0 0 11px; padding:10px 12px; border-radius:10px;
+  background:var(--paper); border:1px solid var(--line-2);
+  font-size:11.8px; color:var(--ink-2); line-height:1.62;
+}
+.chk-detail b{
+  display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.1em;
+  color:var(--ink-3); margin:7px 0 2px;
+}
+.chk-detail b:first-child{ margin-top:0; }
+
+/* ───────── 결과물 ───────── */
+.seg{ display:flex; gap:4px; background:var(--line-2); border-radius:12px; padding:4px; margin-bottom:13px; }
+.seg button{
+  flex:1; min-width:0; border:0; background:transparent; color:var(--ink-2);
+  padding:9px 4px; border-radius:9px; font-size:12px; font-weight:600; cursor:pointer;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.seg button[aria-selected="true"]{ background:var(--paper-2); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.14); }
+.notice{
+  display:block; font-size:11.5px; line-height:1.55; color:var(--warn);
+  background:var(--warn-soft); border:1px solid rgba(154,84,16,.2);
+  border-radius:10px; padding:9px 11px; margin-bottom:11px;
+}
+.out{
+  background:var(--paper); border:1px solid var(--line); border-radius:12px;
+  padding:14px 13px; white-space:pre-wrap; font-size:12.4px; line-height:1.72;
+  max-height:46vh; overflow:auto; -webkit-overflow-scrolling:touch; overflow-wrap:anywhere;
+  -webkit-user-select:text; user-select:text;
+}
+.out.code{
+  font-family:var(--mono); font-size:11px; line-height:1.58;
+  white-space:pre; overflow-wrap:normal; word-break:normal;
+}
+.acts{ display:flex; gap:8px; flex-wrap:wrap; margin-top:11px; }
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:11px; padding:11px 15px; font-size:13px; font-weight:700;
+  background:var(--ink); color:var(--paper-2); cursor:pointer; text-decoration:none;
+}
+.btn:active{ transform:translateY(1px); }
+.btn[data-done="1"]{ background:var(--ok); color:#fff; }
+.btn.ghost{ background:transparent; border:1px solid var(--line); color:var(--ink-2); font-weight:600; }
+.btn.sm{ padding:8px 12px; font-size:12px; }
+.toggle{
+  display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink-2);
+  background:transparent; border:1px solid var(--line); border-radius:999px; padding:7px 12px; cursor:pointer;
+}
+.toggle[aria-pressed="true"]{ border-color:var(--amber); color:var(--amber); background:var(--amber-soft); font-weight:600; }
+.pcard{ background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:12px 12px 10px; margin-bottom:8px; }
+.pcard-h{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px; }
+.pcard-h .pn{ font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--ink-3); }
+.pcard p{ font-size:12.8px; line-height:1.6; }
+.tips{ margin-top:12px; border-top:1px dashed var(--line-2); padding-top:10px; }
+.tips li{ position:relative; padding-left:13px; font-size:11.5px; color:var(--ink-2); line-height:1.6; margin-bottom:5px; }
+.tips li::before{ content:''; position:absolute; left:0; top:8px; width:4px; height:4px; border-radius:50%; background:var(--amber); }
+.foot{ margin:16px 0 0; padding:0 2px; font-size:10.5px; color:var(--ink-3); line-height:1.6; }
+
+/* ───────── 복사 시트 · 토스트 ───────── */
+.sheet{ position:fixed; inset:0; z-index:80; background:rgba(20,16,8,.45); display:flex; align-items:flex-end; }
+.sheet-in{
+  width:100%; max-height:92vh; background:var(--paper-2);
+  border-radius:18px 18px 0 0; padding:14px 14px calc(14px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 34px rgba(0,0,0,.32);
+}
+.sheet-h{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; }
+.sheet-h b{ font-size:12.5px; }
+#sheetText{
+  width:100%; height:34vh; border:1px solid var(--line); border-radius:10px;
+  padding:10px; background:var(--paper); color:var(--ink);
+  font-family:var(--mono); font-size:11.5px; line-height:1.55; resize:none;
+}
+.toast{
+  position:fixed; left:50%; transform:translateX(-50%);
+  bottom:calc(20px + env(safe-area-inset-bottom)); z-index:90;
+  background:var(--ink); color:var(--paper-2); padding:10px 16px; border-radius:999px;
+  font-size:12.5px; line-height:1.4; max-width:88vw; text-align:center;
+  box-shadow:0 12px 26px -12px rgba(0,0,0,.6);
+}
+[hidden]{ display:none !important; }
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+
+/* ───────── 배포용: 추천 콘텐츠 영역 · 사이트 푸터 ───────── */
+.ad-zone{
+  max-width:768px;
+  margin:28px auto 0;
+  padding:0 20px;
+}
+.ad-note{
+  margin:8px 0 0;
+  color:var(--ink-3);
+  font-size:11.5px;
+  line-height:1.5;
+  text-align:center;
+}
+.site-foot{
+  max-width:768px;
+  margin:30px auto 0;
+  padding:18px 20px 40px;
+  border-top:1px solid var(--line);
+  color:var(--ink-3);
+  font-size:12.5px;
+  line-height:1.6;
+  text-align:center;
+}
+.site-foot p{ margin:0 0 6px; }
+.site-foot p:last-child{ margin-bottom:0; }
+.site-foot a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
+@media print{
+  .no-print{ display:none !important; }
+}
+</style>'
+</head>
+<body>
+
+<header class="top wrap">
+  <div class="kicker">STORE GEO CHECK</div>
+  <h1>AI 간판 점검</h1>
+  <p class="sub">챗GPT·네이버 AI가 우리 가게를 읽고 추천할 수 있는지 12개 항목으로 점검하고, 인용되기 좋은 소개글·구조화 데이터·테스트 질문까지 만들어 줍니다.</p>
+</header>
+
+<div class="wrap">
+  <div class="sign" id="sign">
+    <div class="sign-name" id="signName">우리 가게</div>
+    <div class="sign-meta">
+      <span id="signCat">업종 미선택</span><span class="sep">·</span><span id="signRegion">지역 미입력</span>
+    </div>
+    <div class="sign-score"><span class="n" id="signScore">0</span><span class="u">/100</span></div>
+    <div class="bulbs" id="bulbs" aria-hidden="true"></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tabs-in" role="tablist" aria-label="단계">
+    <button class="tab" role="tab" id="t1btn" data-tab="1" aria-selected="true" aria-controls="tab-1">① 가게 정보</button>
+    <button class="tab" role="tab" id="t2btn" data-tab="2" aria-selected="false" aria-controls="tab-2">② 자가진단</button>
+    <button class="tab" role="tab" id="t3btn" data-tab="3" aria-selected="false" aria-controls="tab-3">③ 결과물</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ① 가게 정보 -->
+  <section class="panel" id="tab-1" role="tabpanel" aria-labelledby="t1btn">
+    <div class="card">
+      <div class="slabel">
+        <span>01 · 업종</span>
+        <span class="r">
+          <button class="mini" id="btnSample" type="button">예시 채우기</button>
+          <button class="mini" id="btnClear" type="button">입력 지우기</button>
+        </span>
+      </div>
+      <div class="cats" id="cats"></div>
+      <p class="hint">업종을 고르면 <b>대표 메뉴·태그</b>가 그 업종에 맞게 바뀝니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="slabel"><span>02 · 가게 이름과 지역</span></div>
+      <label class="field"><span>상호</span>
+        <input class="inp" id="fName" type="text" maxlength="30" autocomplete="off" placeholder="예: 연남김치" />
+      </label>
+      <label class="field"><span>지역 (동까지)</span>
+        <input class="inp" id="fRegion" type="text" maxlength="40" autocomplete="off" placeholder="예: 서울 마포구 연남동" />
+      </label>
+      <p class="hint">‘연남동 ○○’처럼 좁은 질문에 답할 때 AI가 잡아내기 쉬워집니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="slabel"><span id="menuWordL">03 · 대표 메뉴</span><span class="sub">이름과 가격, 최대 3개</span></div>
+      <div id="menus"></div>
+      <p class="hint">가격은 <b>9,000</b>처럼 하나만, <b>9,000~11,000</b>처럼 범위로 넣어도 됩니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="slabel"><span>04 · 영업시간</span><span class="sub">여는 요일과 시간</span></div>
+      <div class="days" id="days"></div>
+      <div class="time-row">
+        <label class="field"><span>여는 시간</span><input class="inp" id="fOpen" type="time" /></label>
+        <label class="field"><span>닫는 시간</span><input class="inp" id="fClose" type="time" /></label>
+      </div>
+      <label class="field"><span>휴무·브레이크타임 메모</span>
+        <input class="inp" id="fNote" type="text" maxlength="60" autocomplete="off" placeholder="예: 브레이크타임 15:00~17:00, 매주 월요일 휴무" />
+      </label>
+    </div>
+
+    <div class="card">
+      <div class="slabel"><span>05 · 강점 태그</span><span class="sub">여러 개 고르세요</span></div>
+      <div class="tags" id="tags"></div>
+      <p class="hint" id="tagHint"></p>
+    </div>
+
+    <div class="card">
+      <div class="slabel"><span>06 · 링크</span><span class="sub">없으면 비워 두세요</span></div>
+      <label class="field"><span>네이버 플레이스 주소</span>
+        <input class="inp" id="fPlace" type="url" inputmode="url" autocomplete="off" placeholder="https://map.naver.com/p/entry/place/..." />
+      </label>
+      <label class="field"><span>웹사이트·블로그 주소</span>
+        <input class="inp" id="fSite" type="url" inputmode="url" autocomplete="off" placeholder="https://" />
+      </label>
+    </div>
+
+    <div class="next">
+      <button class="btn" id="goCheck" type="button">다음: 자가진단 12문항 →</button>
+    </div>
+  </section>
+
+  <!-- ② 자가진단 -->
+  <section class="panel" id="tab-2" role="tabpanel" aria-labelledby="t2btn" hidden>
+    <div class="card">
+      <div class="score-top">
+        <div class="grade" id="gradeK">D</div>
+        <div class="grade-txt">
+          <b id="gradeName">첫 점등 전</b>
+          <p id="gradeDesc"></p>
+        </div>
+      </div>
+      <div class="score-meta">
+        <span id="doneCount">0/12 완료</span>
+        <span id="leftPts">남은 점수 100점</span>
+      </div>
+
+      <h3 class="sec-h">가장 시급한 개선 TOP 3</h3>
+      <ol class="top3" id="top3"></ol>
+
+      <div class="acts">
+        <button class="btn ghost sm" id="copyScore" type="button">진단 결과 복사</button>
+        <button class="btn ghost sm" id="selScore" type="button">눌러서 직접 복사</button>
+        <a class="btn ghost sm" href="prompt:AI 간판 점검에서 나온 점수와 TOP 3를 보고 이번 주에 뭘 먼저 할지 순서를 정해줘">이 결과로 할 일 정리</a>
+      </div>
+
+      <p class="hint">점수는 AI 검색 노출을 보장하지 않습니다. AI 답변은 매번 달라지고, 이 점수는 <b>AI가 우리 가게를 ‘읽을 재료’가 얼마나 갖춰졌는지</b>를 보는 값입니다.</p>
+    </div>
+
+    <div id="checklist"></div>
+  </section>
+
+  <!-- ③ 결과물 -->
+  <section class="panel" id="tab-3" role="tabpanel" aria-labelledby="t3btn" hidden>
+    <div class="card">
+      <div class="seg" role="tablist" aria-label="결과물 종류">
+        <button role="tab" data-out="a" aria-selected="true" id="obtn-a" aria-controls="out-a">① 소개글·FAQ</button>
+        <button role="tab" data-out="b" aria-selected="false" id="obtn-b" aria-controls="out-b">② JSON-LD</button>
+        <button role="tab" data-out="c" aria-selected="false" id="obtn-c" aria-controls="out-c">③ 질문 5선</button>
+      </div>
+
+      <div id="out-a" role="tabpanel" aria-labelledby="obtn-a">
+        <span class="notice" id="noticeA" hidden>가게 이름과 지역을 먼저 넣으면 결과물이 정확해집니다. 지금은 자리표시자로 만들어 두었어요.</span>
+        <div class="out" id="outA"></div>
+        <div class="acts">
+          <button class="btn" id="copyA" type="button">전체 복사</button>
+          <button class="btn ghost" id="selA" type="button">눌러서 직접 복사</button>
+          <button class="btn ghost" id="dlA" type="button">.txt로 저장</button>
+        </div>
+        <div class="tips">
+          <ul>
+            <li>네이버 스마트플레이스 → <b>소개글</b>, 블로그 상단 고정 글, 홈페이지 ‘가게 소개’에 그대로 넣으세요.</li>
+            <li>AI는 이 문장을 통째로 읽기보다 <b>이름·지역·메뉴·영업시간</b>을 뽑아 답에 씁니다. 그래서 정보가 문장 안에 다 들어 있어야 합니다.</li>
+            <li>가격이나 영업시간이 바뀌면 이 글도 같이 고쳐 주세요. 오래된 정보는 AI가 틀린 답을 하게 만듭니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="out-b" role="tabpanel" aria-labelledby="obtn-b" hidden>
+        <span class="notice" id="noticeB" hidden>가게 이름과 지역을 넣으면 JSON-LD가 실제 정보로 채워집니다.</span>
+        <div class="out code" id="outB"></div>
+        <div class="acts">
+          <button class="btn" id="copyB" type="button">코드 복사</button>
+          <button class="btn ghost" id="selB" type="button">눌러서 직접 복사</button>
+          <button class="toggle" id="wrapB" type="button" aria-pressed="false">script 태그 포함</button>
+          <button class="btn ghost" id="dlB" type="button">schema.json 저장</button>
+        </div>
+        <div class="tips">
+          <ul>
+            <li>홈페이지 <b>&lt;head&gt;</b> 안에 붙여 넣으세요. 티스토리(HTML 편집)·워드프레스는 됩니다.</li>
+            <li>네이버 블로그·스마트플레이스는 HTML 편집이 안 되어 넣을 수 없습니다. 홈페이지가 없으면 이 항목은 나중에 하세요.</li>
+            <li>넣은 뒤 구글 ‘리치 결과 테스트’에서 오류가 없는지 확인하면 끝입니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="out-c" role="tabpanel" aria-labelledby="obtn-c" hidden>
+        <span class="notice" id="noticeC" hidden>지역과 업종을 넣으면 실제로 물어볼 질문이 만들어집니다.</span>
+        <div id="prompts"></div>
+        <div class="acts">
+          <button class="btn" id="copyC" type="button">5개 한 번에 복사</button>
+          <button class="btn ghost" id="selC" type="button">눌러서 직접 복사</button>
+        </div>
+        <div class="tips">
+          <ul>
+            <li>ChatGPT와 Perplexity에 하나씩 붙여넣고, 답에 <b>우리 가게 이름</b>이 나오는지 보세요.</li>
+            <li>같은 질문을 3번 물었을 때 2번 이상 나오면 AI가 비교적 안정적으로 알고 있는 편입니다. (정해진 합격선은 없습니다)</li>
+            <li><b>5번(가게 이름 직접 질문)</b>에서 틀린 정보가 나오면, 그게 지금 AI가 아는 우리 가게입니다. 그 내용을 플레이스와 ① 소개글에서 고치세요.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">입력한 내용은 이 브라우저에만 저장되어 다음에 열어도 남습니다. AI 서비스로 저절로 보내지지 않으니, 복사한 글을 직접 붙여넣어 주세요.</p>
+</main>
+
+<section class="ad-zone no-print" aria-label="추천 콘텐츠">
+  <tenping class="adsbytenping" style="width:100%;max-width:768px;margin:0px auto;display:block;" tenping-ad-display-type="1LawCE8FqKOhetXZhMopsQ%3d%3d" tenping-ad-client="5pO7z9b4VCz88E5yj%2fFC46TUQodyfIcK2w2m%2blJIGMdhKxvT0VTqtGk1Y9VYZtoV"></tenping>
+  <p class="ad-note">추천·제휴 콘텐츠를 포함하고 있으며, 이용 시 소정의 수수료를 받을 수 있습니다.</p>
+</section>
+
+<footer class="site-foot no-print">
+  <p>방문 통계는 Google Analytics로, 추천 콘텐츠는 텐핑으로 제공됩니다. 점검 결과는 참고용이며 AI 검색 노출을 보장하지 않습니다.</p>
+  <p>© 2026 AI 간판 점검 · <a href="https://gidon0616.github.io/">무료 웹툴 모음</a> · <a href="https://github.com/gidon0616/store-geo-kit">GitHub</a></p>
+</footer>
+
+<script async src="https://ads.tenping.kr/scripts/adsbytenping.min.js"></script>
+
+<div class="sheet" id="copySheet" hidden>
+  <div class="sheet-in">
+    <div class="sheet-h">
+      <b>복사할 글</b>
+      <button class="btn ghost sm" id="sheetClose" type="button">닫기</button>
+    </div>
+    <textarea id="sheetText" readonly></textarea>
+    <p class="hint">글을 길게 눌러 전체를 선택한 뒤 복사하세요.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ═══════════ 저장 ═══════════ */
+var K = 'geo.';
+function lsGet(k){ try{ return window.localStorage.getItem(K+k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ window.localStorage.setItem(K+k, v); }catch(e){} }
+function lsDel(k){ try{ window.localStorage.removeItem(K+k); }catch(e){} }
+function lsKeys(){ try{ var o=[]; for(var i=0;i<localStorage.length;i++){ var key=localStorage.key(i); if(key && key.indexOf(K)===0) o.push(key.slice(K.length)); } return o; }catch(e){ return []; } }
+function ssGet(k){ try{ return window.sessionStorage.getItem(k); }catch(e){ return null; } }
+function ssSet(k,v){ try{ window.sessionStorage.setItem(k,v); }catch(e){} }
+
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function el(tag, cls, text){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text != null) n.textContent = text;
+  return n;
+}
+
+/* ═══════════ 자료 ═══════════ */
+var DAYS = ['월','화','수','목','금','토','일'];
+var DAYS_EN = { '월':'Monday','화':'Tuesday','수':'Wednesday','목':'Thursday','금':'Friday','토':'Saturday','일':'Sunday' };
+
+var CATS = [
+  { id:'food',   label:'음식점',     noun:'음식점', menuWord:'대표 메뉴', schema:'Restaurant' },
+  { id:'cafe',   label:'카페',       noun:'카페',   menuWord:'대표 메뉴', schema:'CafeOrCoffeeShop' },
+  { id:'beauty', label:'미용·뷰티',  noun:'미용실', menuWord:'대표 시술', schema:'BeautySalon' },
+  { id:'clinic', label:'병원·의원',  noun:'의원',   menuWord:'주요 진료', schema:'MedicalClinic' },
+  { id:'shop',   label:'소매·공방',  noun:'가게',   menuWord:'대표 상품', schema:'Store' }
+];
+
+/* np: 글에 쓰는 명사형, q/a: FAQ 한 쌍 */
+var TAGS = [
+  { id:'park',    np:'주차 가능',        pp:'주차 되는',                    cats:['food','cafe','beauty','clinic','shop'], common:true, q:'주차할 수 있나요?', a:'주차 공간이 있어 차로 방문하기 편합니다.' },
+  { id:'solo',    np:'1인석',            pp:'혼자 가도 되는',               cats:['food','cafe'], common:true, q:'혼자 가도 괜찮나요?', a:'1인석이 있어 혼자 방문해도 부담이 없습니다.' },
+  { id:'reserve', np:'예약제',           pp:'예약 되는',                    cats:['food','beauty','clinic','shop'], common:true, q:'예약하고 가야 하나요?', a:'예약제로 운영하고 있어 방문 전 예약을 권합니다.' },
+  { id:'pet',     np:'반려동물 동반',    pp:'반려동물과 함께 갈 수 있는',   cats:['food','cafe','beauty','shop'], common:true, q:'반려동물과 함께 가도 되나요?', a:'반려동물 동반이 가능합니다.' },
+  { id:'late',    np:'심야영업',         pp:'늦게까지 하는',                cats:['food','cafe'], common:true, q:'늦은 시간에도 하나요?', a:'심야영업을 해 늦은 시간에도 이용할 수 있습니다.' },
+  { id:'group',   np:'단체석',           pp:'단체로 갈 수 있는',            cats:['food','cafe'], common:true, q:'단체로 갈 수 있나요?', a:'단체석이 있어 여럿이 함께 가기 좋습니다.' },
+  { id:'takeout', np:'포장·테이크아웃',  pp:'포장 되는',                    cats:['food','cafe','shop'], common:true, q:'포장 되나요?', a:'포장과 테이크아웃이 가능합니다.' },
+  { id:'wifi',    np:'무선인터넷',       pp:'와이파이 되는',                cats:['cafe','food','clinic'], common:true, q:'와이파이 되나요?', a:'무선인터넷을 쓸 수 있습니다.' },
+  { id:'room',    np:'룸',               pp:'룸 있는',                      cats:['food','beauty'], q:'룸이 있나요?', a:'룸이 있어 조용히 이용할 수 있습니다.' },
+  { id:'kids',    np:'유아 동반',        pp:'아이와 함께 갈 수 있는',       cats:['food','cafe','beauty','clinic'], q:'아이와 함께 가도 되나요?', a:'유아 동반이 가능합니다.' },
+  { id:'access',  np:'휠체어 출입',      pp:'휠체어로 들어갈 수 있는',      cats:['food','cafe','beauty','clinic','shop'], q:'휠체어로 출입할 수 있나요?', a:'휠체어로 출입할 수 있게 되어 있습니다.' },
+  { id:'plug',    np:'콘센트',           pp:'콘센트 있는',                  cats:['cafe','food'], q:'콘센트 있는 자리가 있나요?', a:'콘센트를 쓸 수 있는 자리가 있습니다.' },
+  { id:'dessert', np:'디저트·베이커리',  pp:'디저트 있는',                  cats:['cafe'], q:'디저트도 있나요?', a:'디저트와 베이커리 메뉴도 함께 준비합니다.' },
+  { id:'drip',    np:'핸드드립',         pp:'핸드드립 하는',                cats:['cafe'], q:'핸드드립 커피 있나요?', a:'핸드드립 커피를 준비합니다.' },
+  { id:'night',   np:'야간진료',         pp:'야간진료 하는',                cats:['clinic'], q:'저녁 늦게도 진료하나요?', a:'야간진료를 합니다.' },
+  { id:'sat',     np:'토요일 진료',      pp:'토요일에도 하는',              cats:['clinic'], q:'토요일에도 진료하나요?', a:'토요일에도 진료합니다.' },
+  { id:'cut',     np:'커트·펌',          pp:'커트·펌 하는',                 cats:['beauty'], q:'커트와 펌이 되나요?', a:'커트와 펌 시술을 합니다.' },
+  { id:'nail',    np:'네일·속눈썹',      pp:'네일도 하는',                  cats:['beauty'], q:'네일도 하나요?', a:'네일과 속눈썹 시술도 합니다.' },
+  { id:'custom',  np:'주문제작',         pp:'주문제작 받는',                cats:['shop'], q:'주문제작 되나요?', a:'주문제작을 받습니다.' },
+  { id:'class',   np:'공방 체험',        pp:'공방 체험 하는',               cats:['shop'], q:'체험 수업 하나요?', a:'공방 체험 수업을 운영합니다.' }
+];
+var TAG_PRIORITY = ['park','reserve','pet','group','takeout','late','solo','room','kids','access','wifi','plug','night','sat','dessert','drip','cut','nail','custom','class'];
+
+var GROUPS = [
+  { id:'naver',  label:'네이버 플레이스' },
+  { id:'google', label:'구글 비즈니스' },
+  { id:'text',   label:'글자로 남기기' },
+  { id:'tech',   label:'출처·구조화' }
+];
+
+var ITEMS = [
+  { id:'n1', g:'naver', w:8, t:'영업시간과 휴무일이 플레이스에 정확히 있다', min:10,
+    act:'플레이스에 영업시간·브레이크타임·휴무일 입력',
+    why:'AI는 “지금 문 열었어?”를 가장 자주 묻고, 플레이스 영업시간을 근거로 답합니다. 비어 있으면 “확인할 수 없다”고 답해요.',
+    how:'네이버 스마트플레이스 → 업체정보 → 영업시간에 요일별 시간, 브레이크타임, 정기휴무를 넣습니다.' },
+  { id:'n2', g:'naver', w:8, t:'대표 메뉴가 이름·가격 글자로 등록돼 있다', min:15,
+    act:'플레이스 메뉴판에 메뉴 이름·가격 입력',
+    why:'메뉴판 사진만 있으면 AI가 메뉴 이름과 가격을 읽지 못합니다.',
+    how:'플레이스 메뉴판에서 메뉴 이름과 가격을 직접 입력합니다. 사진은 그 위에 덧붙입니다.' },
+  { id:'n3', g:'naver', w:8, t:'‘찾아오는 길’에 주차·출입구·층을 문장으로 적었다', min:10,
+    act:'플레이스 ‘찾아오는 길’에 주차·출입구 안내 추가',
+    why:'“주차 되는 데” 같은 질문은 위치 안내 문장을 근거로 답합니다.',
+    how:'플레이스 → 정보 → 찾아오는 길에 주차 위치, 건물 출입구, 층, 골목 기준을 한두 문장으로 적습니다.' },
+  { id:'n4', g:'naver', w:8, t:'최근 3개월 안에 공지·소식을 올렸다', min:10,
+    act:'플레이스 소식에 최근 공지 1개 올리기',
+    why:'최근 소식이 있으면 지금도 운영 중이라는 신호가 됩니다. 오래 멈춘 계정은 “폐업했을 수 있다”로도 읽힙니다.',
+    how:'플레이스 소식에 휴무, 신메뉴, 이벤트 중 하나를 올립니다.' },
+  { id:'g1', g:'google', w:8, t:'구글 비즈니스 프로필이 있고 카테고리가 맞다', min:30,
+    act:'구글 비즈니스 프로필 등록·카테고리 확인',
+    why:'ChatGPT·Perplexity는 구글 지도 정보를 많이 참고합니다. 프로필이 없으면 후보에 오르기 어렵습니다.',
+    how:'business.google.com에서 매장을 등록하고, 카테고리를 실제 업종(예: 한식당, 카페)으로 고릅니다.' },
+  { id:'g2', g:'google', w:8, t:'상호·주소·전화가 채널마다 글자까지 같다', min:20,
+    act:'상호·주소·전화 표기를 세 채널에서 통일',
+    why:'표기가 조금만 달라도 AI는 서로 다른 가게로 봅니다.',
+    how:'플레이스·구글·블로그의 상호·주소·전화를 같은 표기로 맞춥니다. 영문 상호가 있으면 국문과 짝지어 함께 적어 주세요. ‘연남김치’와 ‘연남 김치’는 다르게 읽힙니다.' },
+  { id:'g3', g:'google', w:8, t:'최근 리뷰에 사장님 답글이 있다', min:30,
+    act:'최근 리뷰 5개에 답글 달기',
+    why:'답글에는 메뉴·주차·예약 같은 정보가 자연스럽게 들어가고, 그 문장이 인용됩니다.',
+    how:'최근 리뷰 5개에 짧게 답글을 답니다. 메뉴 이름이나 주차 안내를 한 줄 넣습니다.' },
+  { id:'t1', g:'text', w:8, t:'블로그·인스타 글에 가게 이름·지역·메뉴가 글자로 들어간다', min:20,
+    act:'최근 게시물 설명에 가게 이름·지역·메뉴를 글자로 넣기',
+    why:'AI는 이미지 속 글자를 거의 읽지 않습니다. 사진 설명과 본문에 글자로 있어야 인용됩니다.',
+    how:'인스타 사진 설명에 가게 이름, 지역, 메뉴 이름을 문장으로 적습니다.' },
+  { id:'t2', g:'text', w:8, t:'소개글이 문장으로 있다', min:10,
+    act:'③ 소개글을 플레이스 소개에 붙여넣기',
+    why:'사진과 메뉴판만으로는 “어떤 가게인지”를 AI가 설명할 수 없습니다.',
+    how:'③ 결과물의 소개글을 네이버 플레이스 소개와 블로그 상단에 붙여넣습니다.' },
+  { id:'t3', g:'text', w:8, t:'자주 받는 질문 5개와 답이 글로 정리돼 있다', min:20,
+    act:'③ FAQ를 블로그 한 페이지로 올리기',
+    why:'질문과 답 형태의 글은 AI가 그대로 가져다 쓰기 가장 좋은 재료입니다.',
+    how:'③ 결과물의 FAQ를 블로그 한 페이지로 만듭니다.' },
+  { id:'s1', g:'tech', w:12, t:'홈페이지에 LocalBusiness 구조화 데이터(JSON-LD)가 있다', min:20,
+    act:'② JSON-LD를 홈페이지 <head>에 넣기',
+    why:'구조화 데이터는 이름·주소·영업시간을 기계가 읽는 형식으로 알려 줍니다. AI가 가장 믿는 출처입니다.',
+    how:'② 결과물의 코드를 홈페이지 <head>에 넣습니다. 티스토리·워드프레스는 되고, 네이버 블로그는 넣을 수 없습니다.' },
+  { id:'s2', g:'tech', w:8, t:'가게 정보를 모아 둔 페이지 주소가 공개돼 있다', min:30,
+    act:'가게 정보 한 페이지 만들고 플레이스에 링크 걸기',
+    why:'AI는 인용할 출처 링크를 찾습니다. 링크가 하나도 없으면 답에 이름을 넣기 어렵습니다.',
+    how:'가게 소개·메뉴·영업시간·찾아오는 길을 한 페이지에 모으고, 그 주소를 플레이스에 겁니다. 홈페이지·블로그 고정 글·스마트플레이스 모두 됩니다.' }
+];
+
+/* ═══════════ 상태 ═══════════ */
+var state = {
+  name:'', cat:'', region:'', days:[], open:'', close:'', note:'', site:'', place:'',
+  menus:[{n:'',p:''},{n:'',p:''},{n:'',p:''}],
+  tags:{}, checks:{}
+};
+
+function loadSaved(){
+  state.name  = lsGet('name')  || '';
+  state.cat   = lsGet('cat')   || '';
+  state.region= lsGet('region')|| '';
+  state.open  = lsGet('open')  || '';
+  state.close = lsGet('close') || '';
+  state.note  = lsGet('note')  || '';
+  state.site  = lsGet('site')  || '';
+  state.place = lsGet('place') || '';
+  try{
+    var d = JSON.parse(lsGet('days') || '[]');
+    if(Object.prototype.toString.call(d) === '[object Array]'){
+      state.days = d.filter(function(x){ return DAYS.indexOf(x) >= 0; });
+    }
+  }catch(e){ state.days = []; }
+  state.menus = [0,1,2].map(function(i){
+    return { n: lsGet('menu.'+i+'.name') || '', p: lsGet('menu.'+i+'.price') || '' };
+  });
+  TAGS.forEach(function(t){ state.tags[t.id] = (lsGet('tag.'+t.id) === '1'); });
+  ITEMS.forEach(function(it){ state.checks[it.id] = (lsGet('check.'+it.id) === '1'); });
+}
+
+var saveTimers = {};
+function saveSoon(k, v){
+  if(saveTimers[k]) clearTimeout(saveTimers[k]);
+  saveTimers[k] = setTimeout(function(){ lsSet(k, v); }, 180);
+}
+
+function catObj(){ for(var i=0;i<CATS.length;i++){ if(CATS[i].id === state.cat) return CATS[i]; } return null; }
+function tagObj(id){ for(var i=0;i<TAGS.length;i++){ if(TAGS[i].id === id) return TAGS[i]; } return null; }
+
+/* ═══════════ 한글 조사 ═══════════ */
+function lastChar(s){
+  var t = String(s||'').replace(/[)\]}>"'”’.,!?~·\s]+$/,'');
+  return t ? t.charAt(t.length-1) : '';
+}
+function hasJong(s){
+  var ch = lastChar(s);
+  if(!ch) return false;
+  var c = ch.charCodeAt(0);
+  if(c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) !== 0;
+  if(/[0-9]/.test(ch)) return '013678'.indexOf(ch) >= 0;
+  if(/[A-Za-z]/.test(ch)) return 'AEIOUaeiou'.indexOf(ch) < 0;
+  return false;
+}
+function josa(word, withJong, withoutJong){ return hasJong(word) ? withJong : withoutJong; }
+
+/* ═══════════ 숫자·시간 ═══════════ */
+function num(n){ try{ return Number(n).toLocaleString('ko-KR'); }catch(e){ return String(n); } }
+function priceRange(str){
+  if(!str) return null;
+  var cleaned = String(str).replace(/[,\s원₩]/g,'');
+  var parts = cleaned.split(/[~\-–—]/).map(function(x){ return x.replace(/[^0-9]/g,''); }).filter(Boolean);
+  if(!parts.length) return null;
+  var nums = parts.map(function(x){ return parseInt(x,10); }).filter(function(x){ return !isNaN(x); });
+  if(!nums.length) return null;
+  return [Math.min.apply(null, nums), Math.max.apply(null, nums)];
+}
+function priceText(str){
+  var r = priceRange(str);
+  if(!r) return '';
+  return r[0] === r[1] ? num(r[0]) + '원' : num(r[0]) + '~' + num(r[1]) + '원';
+}
+function compressDays(days){
+  if(!days || !days.length) return '';
+  var idx = days.map(function(d){ return DAYS.indexOf(d); })
+               .filter(function(i){ return i >= 0; })
+               .sort(function(a,b){ return a-b; });
+  if(!idx.length) return '';
+  var groups = [], cur = [idx[0]];
+  for(var i=1;i<idx.length;i++){
+    if(idx[i] === idx[i-1] + 1) cur.push(idx[i]);
+    else { groups.push(cur); cur = [idx[i]]; }
+  }
+  groups.push(cur);
+  return groups.map(function(g){
+    if(g.length === 1) return DAYS[g[0]];
+    if(g.length === 2) return DAYS[g[0]] + '·' + DAYS[g[1]];
+    return DAYS[g[0]] + '~' + DAYS[g[g.length-1]];
+  }).join(', ');
+}
+function hoursParts(s){
+  var dr = compressDays(s.days);
+  var main = '';
+  if(dr && s.open && s.close) main = dr + ' ' + s.open + '~' + s.close;
+  else if(dr) main = dr + ' 영업';
+  else if(s.open && s.close) main = s.open + '~' + s.close;
+  return { main: main, note: s.note || '' };
+}
+function hoursText(s){
+  var h = hoursParts(s);
+  if(h.main && h.note) return h.main + ', ' + h.note;
+  return h.main || h.note;
+}
+
+/* ═══════════ 점수 ═══════════ */
+function scoreOf(){
+  var score = 0, done = 0, left = [];
+  ITEMS.forEach(function(it){
+    if(state.checks[it.id]){ score += it.w; done++; }
+    else left.push(it);
+  });
+  left.sort(function(a,b){ return (b.w - a.w) || (a.min - b.min); });
+  return { score: score, done: done, left: left, top3: left.slice(0,3) };
+}
+function grade(sc){
+  if(sc >= 85) return { k:'S', name:'또렷한 간판', d:'AI가 가게를 설명할 재료가 거의 다 갖춰졌습니다. 이제 3개월마다 새로고침만 하세요.' };
+  if(sc >= 65) return { k:'A', name:'불 켜지는 중', d:'핵심은 갖췄습니다. 남은 항목 2~3개면 거의 다 켜집니다.' };
+  if(sc >= 45) return { k:'B', name:'반쯤 보여요', d:'이름은 보이지만 설명할 재료가 부족합니다. 점수 큰 항목부터 채우세요.' };
+  if(sc >= 25) return { k:'C', name:'흐릿한 간판', d:'AI가 가게를 거의 설명하지 못하는 상태입니다. 아래 3개부터 하세요.' };
+  return { k:'D', name:'첫 점등 전', d:'아직 켜진 불이 없습니다. 위에서부터 3개만 해도 절반이 켜집니다.' };
+}
+
+/* ═══════════ 화면: 업종·요일·메뉴·태그 ═══════════ */
+var bulbs = [];
+
+function buildBulbs(){
+  var host = $('#bulbs'); host.textContent = ''; bulbs = [];
+  for(var i=0;i<20;i++){ var b = el('span','bulb'); host.appendChild(b); bulbs.push(b); }
+}
+
+function buildCats(){
+  var host = $('#cats'); host.textContent = '';
+  CATS.forEach(function(c){
+    var b = el('button','cat', c.label);
+    b.type = 'button';
+    b.setAttribute('data-cat', c.id);
+    b.setAttribute('aria-pressed', state.cat === c.id ? 'true' : 'false');
+    b.addEventListener('click', function(){ applyCat(state.cat === c.id ? '' : c.id); });
+    host.appendChild(b);
+  });
+}
+function applyCat(id){
+  state.cat = id;
+  lsSet('cat', id);
+  $$('[data-cat]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-cat') === state.cat ? 'true' : 'false');
+  });
+  var c = catObj();
+  $('#menuWordL').textContent = '03 · ' + (c ? c.menuWord : '대표 메뉴');
+  buildTags();
+  render();
+}
+
+function buildDays(){
+  var host = $('#days'); host.textContent = '';
+  DAYS.forEach(function(d){
+    var b = el('button','day', d);
+    b.type = 'button';
+    b.setAttribute('data-day', d);
+    b.setAttribute('aria-pressed', state.days.indexOf(d) >= 0 ? 'true' : 'false');
+    b.addEventListener('click', function(){
+      var i = state.days.indexOf(d);
+      if(i >= 0) state.days.splice(i,1); else state.days.push(d);
+      state.days.sort(function(a,b){ return DAYS.indexOf(a) - DAYS.indexOf(b); });
+      b.setAttribute('aria-pressed', state.days.indexOf(d) >= 0 ? 'true' : 'false');
+      lsSet('days', JSON.stringify(state.days));
+      render();
+    });
+    host.appendChild(b);
+  });
+}
+
+function buildMenus(){
+  var host = $('#menus'); host.textContent = '';
+  [0,1,2].forEach(function(i){
+    var row = el('div','mrow');
+    var a = el('label','mn');
+    a.appendChild(el('span','sr', (i+1) + '번 메뉴 이름'));
+    var ni = el('input','inp'); ni.type = 'text'; ni.maxLength = 24; ni.autocomplete = 'off';
+    ni.placeholder = i === 0 ? '예: 김치찌개' : '메뉴 ' + (i+1);
+    ni.value = state.menus[i].n;
+    ni.addEventListener('input', function(){
+      state.menus[i].n = ni.value; saveSoon('menu.'+i+'.name', ni.value); render();
+    });
+    a.appendChild(ni);
+    var b = el('label','mp');
+    b.appendChild(el('span','sr', (i+1) + '번 가격'));
+    var pi = el('input','inp'); pi.type = 'text'; pi.inputMode = 'numeric'; pi.maxLength = 16; pi.autocomplete = 'off';
+    pi.placeholder = i === 0 ? '9,000' : '가격';
+    pi.value = state.menus[i].p;
+    pi.addEventListener('input', function(){
+      state.menus[i].p = pi.value; saveSoon('menu.'+i+'.price', pi.value); render();
+    });
+    b.appendChild(pi);
+    row.appendChild(a); row.appendChild(b);
+    host.appendChild(row);
+  });
+}
+
+function buildTags(){
+  var host = $('#tags'); host.textContent = '';
+  var list = TAGS.filter(function(t){
+    if(!state.cat) return !!t.common;
+    return t.cats.indexOf(state.cat) >= 0 || state.tags[t.id];
+  });
+  if(!list.length) list = TAGS.filter(function(t){ return !!t.common; });
+  list.forEach(function(t){
+    var b = el('button','tag', t.np);
+    b.type = 'button';
+    b.setAttribute('data-tag', t.id);
+    b.setAttribute('aria-pressed', state.tags[t.id] ? 'true' : 'false');
+    b.addEventListener('click', function(){
+      var on = !state.tags[t.id];
+      state.tags[t.id] = on;
+      if(on) lsSet('tag.'+t.id, '1'); else lsDel('tag.'+t.id);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      render();
+    });
+    host.appendChild(b);
+  });
+  $('#tagHint').textContent = state.cat
+    ? '고른 태그는 소개글과 FAQ에 문장으로 들어갑니다.'
+    : '업종을 고르면 그 업종에 맞는 태그만 보입니다.';
+}
+
+/* ═══════════ 화면: 체크리스트 ═══════════ */
+function buildChecklist(){
+  var host = $('#checklist'); host.textContent = '';
+  GROUPS.forEach(function(g){
+    var items = ITEMS.filter(function(i){ return i.g === g.id; });
+    var box = el('div','cgroup');
+    var head = el('div','cgroup-h');
+    head.appendChild(el('b', null, g.label));
+    head.appendChild(el('span', null, items.reduce(function(a,i){ return a + i.w; },0) + '점'));
+    box.appendChild(head);
+
+    items.forEach(function(it){
+      var row = el('div','chk');
+      row.setAttribute('data-id', it.id);
+
+      var main = el('button','chk-main');
+      main.type = 'button';
+      main.setAttribute('aria-pressed', state.checks[it.id] ? 'true' : 'false');
+      var dot = el('span','dot');
+      if(state.checks[it.id]){ dot.classList.add('lit'); row.setAttribute('data-on','1'); }
+      main.appendChild(dot);
+      main.appendChild(el('span','chk-t', it.t));
+      main.appendChild(el('span','pts', it.w + '점'));
+
+      var help = el('button','chk-help','?');
+      help.type = 'button';
+      help.setAttribute('aria-label', '자세히 보기');
+      help.setAttribute('aria-expanded','false');
+
+      var det = el('div','chk-detail');
+      det.hidden = true;
+      det.appendChild(el('b', null, '왜 필요한가'));
+      det.appendChild(el('p', null, it.why));
+      det.appendChild(el('b', null, '어떻게'));
+      det.appendChild(el('p', null, it.how));
+
+      main.addEventListener('click', function(){
+        var on = !state.checks[it.id];
+        state.checks[it.id] = on;
+        if(on) lsSet('check.'+it.id, '1'); else lsDel('check.'+it.id);
+        main.setAttribute('aria-pressed', on ? 'true' : 'false');
+        dot.classList.toggle('lit', on);
+        row.setAttribute('data-on', on ? '1' : '0');
+        render();
+      });
+      help.addEventListener('click', function(){
+        var willOpen = det.hidden;
+        det.hidden = !willOpen;
+        help.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+
+      row.appendChild(main);
+      row.appendChild(help);
+      row.appendChild(det);
+      box.appendChild(row);
+    });
+    host.appendChild(box);
+  });
+}
+
+/* ═══════════ 화면: 점수·TOP3 ═══════════ */
+function updateSign(s){
+  $('#signName').textContent = s.name || '우리 가게';
+  $('#signCat').textContent = s.cat ? s.cat.label : '업종 미선택';
+  $('#signRegion').textContent = s.region || '지역 미입력';
+  var sc = scoreOf();
+  $('#signScore').textContent = String(sc.score);
+  var lit = Math.round(sc.score / 5);
+  bulbs.forEach(function(b,i){ b.classList.toggle('lit', i < lit); });
+}
+
+function updateScore(){
+  var sc = scoreOf();
+  var g = grade(sc.score);
+  $('#gradeK').textContent = g.k;
+  $('#gradeName').textContent = g.name;
+  $('#gradeDesc').textContent = g.d;
+  $('#doneCount').textContent = sc.done + '/' + ITEMS.length + ' 완료';
+  $('#leftPts').textContent = sc.score >= 100 ? '모두 완료' : '남은 점수 ' + (100 - sc.score) + '점';
+
+  var list = $('#top3'); list.textContent = '';
+  if(!sc.top3.length){
+    var li = el('li','done');
+    var p = el('p', null, '12개를 모두 켰습니다. 이제 3개월마다 영업시간·소식·리뷰 답글만 다시 확인하세요.');
+    li.appendChild(p); list.appendChild(li);
+  } else {
+    sc.top3.forEach(function(it, idx){
+      var li = el('li');
+      li.appendChild(el('span','rk', String(idx+1)));
+      var box = el('div');
+      box.appendChild(el('b', null, it.act));
+      box.appendChild(el('span','mt', it.min + '분 · ' + it.w + '점'));
+      li.appendChild(box);
+      list.appendChild(li);
+    });
+  }
+}
+
+/* ═══════════ 결과물 ═══════════ */
+function profile(){
+  var c = catObj();
+  return {
+    name: state.name.trim(),
+    region: state.region.trim(),
+    cat: c,
+    menus: state.menus.filter(function(m){ return m.n.trim(); }).map(function(m){ return { n:m.n.trim(), p:m.p.trim() }; }),
+    days: state.days.slice(),
+    open: state.open, close: state.close, note: state.note.trim(),
+    tags: TAGS.filter(function(t){ return state.tags[t.id]; }),
+    site: state.site.trim(), place: state.place.trim()
+  };
+}
+
+function faqList(s){
+  var out = [];
+  var name = s.name || '○○';
+  var region = s.region || '○○동';
+  var noun = s.cat ? s.cat.noun : '가게';
+  var mw = s.cat ? s.cat.menuWord : '대표 메뉴';
+  var menuList = s.menus.map(function(m){ var t = priceText(m.p); return t ? m.n + '(' + t + ')' : m.n; }).join(', ');
+  var h = hoursParts(s);
+
+  out.push({
+    q: name + josa(name,'은','는') + ' 몇 시에 여나요?',
+    a: h.main ? h.main + '에 영업합니다.' + (h.note ? ' ' + h.note + '.' : '')
+              : '영업시간은 네이버 플레이스에서 확인할 수 있습니다.'
+  });
+  if(menuList){
+    out.push({
+      q: name + ' ' + mw + josa(mw,'은','는') + ' 뭐가 있나요?',
+      a: mw + josa(mw,'은','는') + ' ' + menuList + '입니다.'
+    });
+  }
+  out.push({
+    q: name + josa(name,'은','는') + ' 어디에 있나요?',
+    a: region + '에 있습니다.' + (s.place
+        ? ' 네이버 플레이스에서 정확한 위치와 찾아오는 길을 볼 수 있습니다.'
+        : ' 정확한 위치는 네이버 플레이스에서 확인해 주세요.')
+  });
+  var what = region + ' ' + noun + '.';
+  if(menuList) what += ' ' + mw + josa(mw,'은','는') + ' ' + menuList + '입니다.';
+  if(s.tags.length) what += ' 특징은 ' + s.tags.map(function(t){ return t.np; }).join('·') + '입니다.';
+  out.push({ q: name + josa(name,'은','는') + ' 어떤 곳인가요?', a: what });
+  out.push({
+    q: '예약이나 문의는 어떻게 하나요?',
+    a: state.tags['reserve']
+      ? '예약제로 운영합니다. 네이버 플레이스에서 전화번호와 예약 방법을 확인할 수 있습니다.'
+      : '네이버 플레이스에서 전화번호와 문의 방법을 확인할 수 있습니다.'
+  });
+
+  var picked = s.tags.slice().sort(function(a,b){
+    return TAG_PRIORITY.indexOf(a.id) - TAG_PRIORITY.indexOf(b.id);
+  }).slice(0,3);
+  picked.forEach(function(t){ out.push({ q: name + ' ' + t.q, a: t.a }); });
+  return out;
+}
+
+function buildIntro(s){
+  var name = s.name || '○○';
+  var region = s.region || '○○동';
+  var noun = s.cat ? s.cat.noun : '가게';
+  var mw = s.cat ? s.cat.menuWord : '대표 메뉴';
+  var menuList = s.menus.map(function(m){ var t = priceText(m.p); return t ? m.n + '(' + t + ')' : m.n; }).join(', ');
+  var tagText = s.tags.map(function(t){ return t.np; });
+  var h = hoursParts(s);
+  var L = [];
+
+  L.push('[한 줄 소개]');
+  var one = region + ' ' + noun + ' 「' + name + '」';
+  var tail = [];
+  if(menuList) tail.push(menuList);
+  if(tagText.length) tail.push(tagText.join('·'));
+  if(tail.length) one += ' — ' + tail.join(' · ');
+  L.push(one);
+  L.push('');
+
+  L.push('[소개]');
+  var p1 = region + '에서 ' + noun + ' 「' + name + '」' + josa(name,'을','를') + ' 운영합니다.';
+  if(menuList) p1 += ' ' + mw + josa(mw,'은','는') + ' ' + menuList + '입니다.';
+  if(h.main) p1 += ' 영업시간은 ' + h.main + '입니다.';
+  if(h.note) p1 += ' ' + h.note + '.';
+  L.push(p1);
+
+  var p2 = '';
+  if(tagText.length) p2 += '대표적인 특징은 ' + tagText.join('·') + '입니다. ';
+  if(s.menus.length) p2 += region + '에서 ' + s.menus[0].n + josa(s.menus[0].n,'을','를') + ' 찾으실 때 기억하기 쉬운 이름, 「' + name + '」입니다.';
+  else p2 += region + '에서 「' + name + '」' + josa(name,'을','를') + ' 기억해 주세요.';
+  L.push(p2);
+  L.push('');
+
+  L.push('[기본 정보]');
+  L.push('· 상호: ' + name);
+  L.push('· 업종: ' + (s.cat ? s.cat.label : '미입력'));
+  L.push('· 위치: ' + region);
+  if(h.main || h.note) L.push('· 영업시간: ' + hoursText(s));
+  if(menuList) L.push('· ' + mw + ': ' + menuList);
+  if(tagText.length) L.push('· 특징: ' + tagText.join(', '));
+  if(s.place) L.push('· 네이버 플레이스: ' + s.place);
+  if(s.site) L.push('· 웹사이트: ' + s.site);
+  L.push('');
+
+  L.push('[자주 묻는 질문]');
+  faqList(s).forEach(function(f){
+    L.push('Q. ' + f.q);
+    L.push('A. ' + f.a);
+    L.push('');
+  });
+
+  return L.join('\n').replace(/\s+$/,'');
+}
+
+function schemaObj(s){
+  var name = s.name || '○○';
+  var region = s.region || '○○동';
+  var mw = s.cat ? s.cat.menuWord : '대표 메뉴';
+  var menuList = s.menus.map(function(m){ return m.n; }).join('·');
+  var tagText = s.tags.map(function(t){ return t.np; });
+
+  var desc = [region + (s.cat ? ' ' + s.cat.noun : ''), menuList, tagText.join('·')].filter(Boolean).join(' · ');
+  var o = {
+    '@context': 'https://schema.org',
+    '@type': s.cat ? s.cat.schema : 'LocalBusiness',
+    name: name,
+    description: desc,
+    address: { '@type':'PostalAddress', addressLocality: region, addressCountry: 'KR' }
+  };
+
+  if(s.days.length && s.open && s.close){
+    o.openingHoursSpecification = [{
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: s.days.map(function(d){ return DAYS_EN[d]; }),
+      opens: s.open,
+      closes: s.close
+    }];
+  }
+
+  if(s.menus.length){
+    var ranges = s.menus.map(function(m){ return priceRange(m.p); }).filter(Boolean);
+    if(ranges.length){
+      var lo = Math.min.apply(null, ranges.map(function(r){ return r[0]; }));
+      var hi = Math.max.apply(null, ranges.map(function(r){ return r[1]; }));
+      o.priceRange = (lo === hi) ? '₩' + num(lo) : '₩' + num(lo) + '~₩' + num(hi);
+    }
+    o.hasMenu = {
+      '@type': 'Menu',
+      name: name + ' ' + mw,
+      hasMenuSection: [{
+        '@type': 'MenuSection',
+        name: mw,
+        hasMenuItem: s.menus.map(function(m){
+          var r = priceRange(m.p);
+          var item = { '@type':'MenuItem', name: m.n };
+          if(r){
+            item.offers = { '@type':'Offer', priceCurrency:'KRW', price:String(r[0]) };
+            if(r[1] !== r[0]) item.offers.description = priceText(m.p);
+          }
+          return item;
+        })
+      }]
+    };
+  }
+
+  if(tagText.length) o.keywords = tagText.join(', ');
+  if(s.site || s.place) o.url = s.site || s.place;
+  if(s.site && s.place) o.sameAs = [s.site, s.place];
+
+  return o;
+}
+function schemaJSON(s){ return JSON.stringify(schemaObj(s), null, 2); }
+
+function buildPrompts(s){
+  var region = s.region || '우리 동네';
+  var catLabel = s.cat ? s.cat.label : '가게';
+  var tags = s.tags;
+  var m1 = s.menus.length ? s.menus[0].n : '';
+  var name = s.name || '○○';
+  var P = [];
+
+  P.push({
+    t:'동네 추천',
+    q: region + ' 근처 ' + catLabel + ' 추천해줘.' + (tags.length ? ' ' + tags[0].pp + ' 곳이면 좋겠어.' : '')
+  });
+  P.push({
+    t:'메뉴로 찾기',
+    q: region + '에서 ' + (m1 || catLabel) + ' 잘하는 ' + catLabel + ' 어디야? 영업시간도 같이 알려줘.'
+  });
+  if(tags.length >= 2){
+    P.push({
+      t:'조건으로 찾기',
+      q: region + '에서 ' + tags[0].pp + ' ' + catLabel + ' 3곳만 알려줘. ' + tags[1].pp + ' 곳이면 더 좋아. 왜 좋은지도 한 줄씩.'
+    });
+  } else if(tags.length === 1){
+    P.push({
+      t:'조건으로 찾기',
+      q: region + '에서 ' + tags[0].pp + ' ' + catLabel + ' 3곳만 알려줘. 왜 좋은지도 한 줄씩.'
+    });
+  } else {
+    P.push({
+      t:'조건으로 찾기',
+      q: region + '에서 가기 좋은 ' + catLabel + ' 3곳만 알려줘. 왜 좋은지도 한 줄씩.'
+    });
+  }
+  P.push({
+    t:'지금 열었나',
+    q: '지금 ' + region + '에서 문 연 ' + catLabel + ' 알려줘. 영업시간도 같이.'
+  });
+  P.push({
+    t:'우리 가게 직접',
+    q: name + ' 어때? ' + region + '에 있는 ' + catLabel + '인데, 특징과 영업시간 알려줘.'
+  });
+
+  return P;
+}
+
+function buildPromptAll(s){
+  var P = buildPrompts(s);
+  var L = ['AI 검색 노출 확인 질문 5개', ''];
+  P.forEach(function(p, i){ L.push((i+1) + '. ' + p.q); });
+  L.push('');
+  L.push('※ ChatGPT와 Perplexity에 하나씩 붙여넣고, 답에 가게 이름이 나오는지 확인하세요.');
+  return L.join('\n');
+}
+
+var outWrapScript = false;
+
+function updateOutputs(s){
+  $('#outA').textContent = buildIntro(s);
+
+  var json = schemaJSON(s);
+  $('#outB').textContent = outWrapScript ? ('<script type="application/ld+json">\n' + json + '\n<\/script>') : json;
+
+  var host = $('#prompts'); host.textContent = '';
+  buildPrompts(s).forEach(function(p, i){
+    var card = el('div','pcard');
+    var head = el('div','pcard-h');
+    head.appendChild(el('span','pn', 'Q' + (i+1) + ' · ' + p.t));
+    var btn = el('button','btn ghost sm','복사');
+    btn.type = 'button';
+    btn.addEventListener('click', function(){ copyText(p.q, btn); });
+    head.appendChild(btn);
+    card.appendChild(head);
+    card.appendChild(el('p', null, p.q));
+    host.appendChild(card);
+  });
+
+  var missing = !s.name || !s.region;
+  $('#noticeA').hidden = !missing;
+  $('#noticeB').hidden = !missing;
+  $('#noticeC').hidden = !(missing || !s.cat);
+}
+
+/* ═══════════ 복사·저장·토스트 ═══════════ */
+var toastTimer = null;
+function toast(msg){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.hidden = false;
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.hidden = true; }, 2600);
+}
+
+function markDone(btn){
+  if(!btn) return;
+  if(!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+  btn.textContent = '복사됨';
+  btn.setAttribute('data-done','1');
+  setTimeout(function(){
+    btn.textContent = btn.getAttribute('data-label');
+    btn.removeAttribute('data-done');
+  }, 1800);
+}
+
+function openSheet(text){
+  var t = $('#sheetText');
+  t.value = text;
+  $('#copySheet').hidden = false;
+  document.body.style.overflow = 'hidden';
+  try{ t.focus(); t.select(); }catch(e){}
+}
+
+function copyText(text, btn){
+  if(!text || !String(text).trim()){ toast('복사할 내용이 없어요.'); return; }
+  text = String(text);
+
+  function ok(){
+    toast('복사했어요. 붙여넣을 곳에 그대로 넣으세요.');
+    markDone(btn);
+  }
+  function manual(){
+    openSheet(text);
+    toast('이 화면은 자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사하세요.');
+  }
+  function legacy(){
+    var done = false;
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed';
+      ta.style.top = '-2000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try{ ta.setSelectionRange(0, text.length); }catch(e){}
+      done = document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(e){ done = false; }
+    if(done) ok(); else manual();
+  }
+
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    var settled = false;
+    var timer = setTimeout(function(){ if(!settled){ settled = true; legacy(); } }, 1200);
+    navigator.clipboard.writeText(text).then(function(){
+      if(settled) return; settled = true; clearTimeout(timer); ok();
+    }, function(){
+      if(settled) return; settled = true; clearTimeout(timer); legacy();
+    });
+  } else {
+    legacy();
+  }
+}
+
+function download(name, text, mime){
+  try{
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      try{ URL.revokeObjectURL(url); }catch(e){}
+      if(a.parentNode) a.parentNode.removeChild(a);
+    }, 4000);
+    toast('파일로 저장했어요.');
+  }catch(e){
+    toast('이 화면은 파일 저장이 안 돼요. 복사해서 저장하세요.');
+  }
+}
+function safeName(base){
+  var n = (base || 'store').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'-');
+  return n || 'store';
+}
+
+function scoreText(){
+  var sc = scoreOf();
+  var g = grade(sc.score);
+  var L = ['[AI 간판 점검 결과]', '점수: ' + sc.score + '/100 · ' + g.k + ' ' + g.name, '완료: ' + sc.done + '/' + ITEMS.length];
+  var s = profile();
+  if(s.name || s.region){
+    L.push('가게: ' + (s.name || '가게 이름') + ' · ' + (s.region || '지역'));
+  }
+  L.push('');
+  L.push('가장 시급한 개선');
+  if(!sc.top3.length){
+    L.push('12개 모두 완료. 3개월마다 영업시간·소식·리뷰 답글만 다시 확인하세요.');
+  } else {
+    sc.top3.forEach(function(it, i){
+      L.push((i+1) + '. ' + it.act + ' (' + it.min + '분, ' + it.w + '점)');
+    });
+  }
+  L.push('');
+  L.push('※ 점수는 AI 검색 노출을 보장하지 않습니다.');
+  return L.join('\n');
+}
+
+/* ═══════════ 탭 ═══════════ */
+function setTab(n){
+  $$('.tab').forEach(function(b){
+    b.setAttribute('aria-selected', b.getAttribute('data-tab') === String(n) ? 'true' : 'false');
+  });
+  $$('.panel').forEach(function(p){ p.hidden = (p.id !== 'tab-' + n); });
+  ssSet('geo.tab', String(n));
+}
+function scrollToTabs(){
+  var t = document.querySelector('.tabs');
+  var y = t.getBoundingClientRect().top + window.pageYOffset;
+  try{ window.scrollTo({ top: Math.max(0, y - 1), behavior: 'smooth' }); }
+  catch(e){ window.scrollTo(0, Math.max(0, y - 1)); }
+}
+function setOut(k){
+  $$('.seg button').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-out') === k ? 'true' : 'false'); });
+  ['a','b','c'].forEach(function(x){ var p = $('#out-' + x); if(p) p.hidden = (x !== k); });
+  ssSet('geo.out', k);
+}
+
+/* ═══════════ 예시·지우기 ═══════════ */
+var SAMPLE = {
+  name:'연남김치',
+  region:'서울 마포구 연남동',
+  cat:'food',
+  menus:[{ n:'김치찌개', p:'9,000~11,000' }, { n:'제육볶음', p:'11,000' }, { n:'계란말이', p:'8,000' }],
+  tags:['park','solo','takeout'],
+  days:['월','화','수','목','금'],
+  open:'11:00',
+  close:'21:00',
+  note:'브레이크타임 15:00~17:00, 매주 토·일 휴무'
+};
+
+function fillSample(){
+  var changed = 0;
+  if(!state.name){ state.name = SAMPLE.name; lsSet('name', state.name); $('#fName').value = state.name; changed++; }
+  if(!state.region){ state.region = SAMPLE.region; lsSet('region', state.region); $('#fRegion').value = state.region; changed++; }
+  if(!state.cat){ applyCat(SAMPLE.cat); changed++; }
+  var menusEmpty = state.menus.every(function(m){ return !m.n.trim() && !m.p.trim(); });
+  if(menusEmpty){
+    var inputs = $$('#menus .mrow');
+    SAMPLE.menus.forEach(function(m, i){
+      state.menus[i].n = m.n; state.menus[i].p = m.p;
+      lsSet('menu.'+i+'.name', m.n); lsSet('menu.'+i+'.price', m.p);
+      if(inputs[i]){
+        inputs[i].querySelectorAll('input')[0].value = m.n;
+        inputs[i].querySelectorAll('input')[1].value = m.p;
+      }
+    });
+    changed++;
+  }
+  var anyTag = Object.keys(state.tags).some(function(k){ return state.tags[k]; });
+  if(!anyTag){
+    SAMPLE.tags.forEach(function(id){ state.tags[id] = true; lsSet('tag.'+id,'1'); });
+    buildTags();
+    changed++;
+  }
+  if(!state.days.length){
+    state.days = SAMPLE.days.slice();
+    lsSet('days', JSON.stringify(state.days));
+    $$('[data-day]').forEach(function(b){
+      b.setAttribute('aria-pressed', state.days.indexOf(b.getAttribute('data-day')) >= 0 ? 'true' : 'false');
+    });
+    changed++;
+  }
+  if(!state.open){ state.open = SAMPLE.open; lsSet('open', state.open); $('#fOpen').value = state.open; changed++; }
+  if(!state.close){ state.close = SAMPLE.close; lsSet('close', state.close); $('#fClose').value = state.close; changed++; }
+  if(!state.note){ state.note = SAMPLE.note; lsSet('note', state.note); $('#fNote').value = state.note; changed++; }
+  render();
+  toast(changed ? '비어 있던 칸에 예시를 넣었어요. 우리 가게 정보로 고쳐 쓰세요.' : '이미 채워져 있어요. 고치려면 직접 수정하세요.');
+}
+
+function clearAll(){
+  lsKeys().forEach(function(k){ try{ localStorage.removeItem(K + k); }catch(e){} });
+  state.name=''; state.cat=''; state.region=''; state.days=[]; state.open=''; state.close='';
+  state.note=''; state.site=''; state.place='';
+  state.menus = [{n:'',p:''},{n:'',p:''},{n:'',p:''}];
+  TAGS.forEach(function(t){ state.tags[t.id] = false; });
+  ITEMS.forEach(function(it){ state.checks[it.id] = false; });
+  $('#fName').value=''; $('#fRegion').value=''; $('#fOpen').value=''; $('#fClose').value='';
+  $('#fNote').value=''; $('#fSite').value=''; $('#fPlace').value='';
+  buildMenus(); buildCats(); buildDays(); buildTags(); buildChecklist();
+  $('#menuWordL').textContent = '03 · 대표 메뉴';
+  render();
+  toast('입력을 지웠어요.');
+}
+
+/* ═══════════ 렌더 ═══════════ */
+function render(){
+  var s = profile();
+  updateSign(s);
+  updateScore();
+  updateOutputs(s);
+}
+
+/* ═══════════ 시작 ═══════════ */
+function init(){
+  loadSaved();
+
+  buildBulbs();
+  buildCats();
+  buildDays();
+  buildMenus();
+  buildTags();
+  buildChecklist();
+
+  $('#fName').value = state.name;
+  $('#fRegion').value = state.region;
+  $('#fOpen').value = state.open;
+  $('#fClose').value = state.close;
+  $('#fNote').value = state.note;
+  $('#fSite').value = state.site;
+  $('#fPlace').value = state.place;
+  var c0 = catObj();
+  $('#menuWordL').textContent = '03 · ' + (c0 ? c0.menuWord : '대표 메뉴');
+
+  function bind(id, key){
+    var n = $(id);
+    n.addEventListener('input', function(){
+      state[key] = n.value;
+      saveSoon(key, n.value);
+      render();
+    });
+    n.addEventListener('change', function(){
+      state[key] = n.value;
+      lsSet(key, n.value);
+      render();
+    });
+  }
+  bind('#fName','name');
+  bind('#fRegion','region');
+  bind('#fOpen','open');
+  bind('#fClose','close');
+  bind('#fNote','note');
+  bind('#fSite','site');
+  bind('#fPlace','place');
+
+  $$('.tab').forEach(function(b){
+    b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); });
+  });
+  $('#goCheck').addEventListener('click', function(){ setTab(2); scrollToTabs(); });
+
+  $$('.seg button').forEach(function(b){
+    b.addEventListener('click', function(){ setOut(b.getAttribute('data-out')); });
+  });
+
+  $('#copyA').addEventListener('click', function(){ copyText($('#outA').textContent, $('#copyA')); });
+  $('#copyB').addEventListener('click', function(){ copyText($('#outB').textContent, $('#copyB')); });
+  $('#copyC').addEventListener('click', function(){ copyText(buildPromptAll(profile()), $('#copyC')); });
+  $('#copyScore').addEventListener('click', function(){ copyText(scoreText(), $('#copyScore')); });
+  $('#selA').addEventListener('click', function(){ openSheet($('#outA').textContent); });
+  $('#selB').addEventListener('click', function(){ openSheet($('#outB').textContent); });
+  $('#selC').addEventListener('click', function(){ openSheet(buildPromptAll(profile())); });
+  $('#selScore').addEventListener('click', function(){ openSheet(scoreText()); });
+
+  $('#wrapB').addEventListener('click', function(){
+    outWrapScript = !outWrapScript;
+    $('#wrapB').setAttribute('aria-pressed', outWrapScript ? 'true' : 'false');
+    updateOutputs(profile());
+  });
+
+  $('#dlA').addEventListener('click', function(){
+    var s = profile();
+    download(safeName(s.name) + '-소개글.txt', buildIntro(s));
+  });
+  $('#dlB').addEventListener('click', function(){
+    var s = profile();
+    download(safeName(s.name) + '-schema.json', schemaJSON(s), 'application/json;charset=utf-8');
+  });
+
+  $('#sheetClose').addEventListener('click', function(){
+    $('#copySheet').hidden = true;
+    document.body.style.overflow = '';
+  });
+  $('#copySheet').addEventListener('click', function(e){
+    if(e.target === $('#copySheet')){
+      $('#copySheet').hidden = true;
+      document.body.style.overflow = '';
+    }
+  });
+
+  function arm(btn, label, fn){
+    var timer = null;
+    btn.addEventListener('click', function(){
+      if(btn.getAttribute('data-armed') === '1'){
+        btn.removeAttribute('data-armed');
+        btn.textContent = label;
+        if(timer) clearTimeout(timer);
+        fn();
+        return;
+      }
+      btn.setAttribute('data-armed','1');
+      btn.textContent = '한 번 더 누르면 지워요';
+      timer = setTimeout(function(){
+        btn.removeAttribute('data-armed');
+        btn.textContent = label;
+      }, 3000);
+    });
+  }
+  arm($('#btnClear'), '입력 지우기', clearAll);
+  $('#btnSample').addEventListener('click', fillSample);
+
+  var tab = ssGet('geo.tab');
+  setTab(tab === '2' || tab === '3' ? tab : '1');
+  setOut(ssGet('geo.out') || 'a');
+
+  render();
+}
+
+init();
+})();
+</script>
+</body>
+</html>

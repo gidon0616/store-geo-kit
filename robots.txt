@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# AI 간판 점검 — 매장 AI 검색(GEO) 자가진단 도구
+Sitemap: https://gidon0616.github.io/store-geo-kit/sitemap.xml
